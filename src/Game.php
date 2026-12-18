@@ -272,11 +272,11 @@ abstract class Game
      */
     private function getOrderedTurns(): \ArrayIterator
     {
-        /** @var \ArrayIterator<int, Turn> $iterator */
-        $iterator = $this->turns->getIterator();
-        $iterator->uasort(static fn (Turn $t1, Turn $t2): int => $t1->getOrder() <=> $t2->getOrder());
+        /** @var array<int, Turn> $turns */
+        $turns = $this->turns->toArray();
+        \uasort($turns, static fn (Turn $t1, Turn $t2): int => $t1->getOrder() <=> $t2->getOrder());
 
-        return $iterator;
+        return new \ArrayIterator($turns);
     }
 
     private function checkTurn(Turn $turn): void
@@ -333,11 +333,11 @@ abstract class Game
      */
     private function getOrderedAuctions(): \ArrayIterator
     {
-        /** @var \ArrayIterator<int, Auction> $iterator */
-        $iterator = $this->auctions->getIterator();
-        $iterator->uasort(static fn (Auction $l1, Auction $l2): int => $l2->getOrder() <=> $l1->getOrder());
+        /** @var array<int, Auction> $auctions */
+        $auctions = $this->auctions->toArray();
+        \uasort($auctions, static fn (Auction $l1, Auction $l2): int => $l2->getOrder() <=> $l1->getOrder());
 
-        return $iterator;
+        return new \ArrayIterator($auctions);
     }
 
     /**
