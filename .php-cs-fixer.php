@@ -10,7 +10,7 @@ return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
         '@Symfony:risky' => true,
-        '@PHP8x2Migration' => true,
+        '@PHP8x3Migration' => true,
         '@PHPUnit10x0Migration:risky' => true,
         'declare_strict_types' => false,
         'native_function_invocation' => ['include' => ['@all']],

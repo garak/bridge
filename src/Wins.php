@@ -13,21 +13,25 @@ final readonly class Wins
     ) {
     }
 
+    #[\NoDiscard]
     public function northWins(): self
     {
         return $this->southWins();
     }
 
+    #[\NoDiscard]
     public function southWins(): self
     {
         return new self($this->northSouth + 1, $this->eastWest);
     }
 
+    #[\NoDiscard]
     public function westWins(): self
     {
         return $this->eastWins();
     }
 
+    #[\NoDiscard]
     public function eastWins(): self
     {
         return new self($this->northSouth, $this->eastWest + 1);

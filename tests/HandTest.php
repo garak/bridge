@@ -40,7 +40,7 @@ final class HandTest extends TestCase
         $hand = Hand::createFromString('6s,4h,3s,Td,6c,3d,3h,Kc,Qc,Tc,7d,2c,6d');
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Card 5d not present in hand (6s,4h,3s,Td,6c,3d,3h,Kc,Qc,Tc,7d,2c,6d).');
-        $hand->play(Card::fromRankSuit('5d'));
+        $hand = $hand->play(Card::fromRankSuit('5d'));
     }
 
     public function testCannotGetCardFromEmptyHand(): void

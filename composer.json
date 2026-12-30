@@ -10,9 +10,9 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "doctrine/collections": "^2.0 || ^3.0",
-        "garak/card": "^0.13",
+        "garak/card": "^1.0",
         "symfony/polyfill-php84": "^1.43"
     },
     "require-dev": {

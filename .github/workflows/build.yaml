@@ -37,17 +37,14 @@ jobs:
             max-parallel: 1
             matrix:
                 php:
-                    - '8.2'
                     - '8.3'
                     - '8.4'
                     - '8.5'
                     - '8.6'
                 include:
                     - description: 'lowest'
-                      php: '8.2'
-                      dependencies: lowest
-                    - description: '8.3'
                       php: '8.3'
+                      dependencies: lowest
                     - description: '8.4'
                       php: '8.4'
                     - description: '8.5'

@@ -364,7 +364,7 @@ abstract class Game
         }
         $last3 = \array_slice(\iterator_to_array($this->getOrderedAuctions()), 0, 3);
 
-        return null === \array_find($last3, static fn (Auction $a): bool => null !== $a->getValue());
+        return \array_all($last3, static fn (Auction $a): bool => null === $a->getValue());
     }
 
     /**
